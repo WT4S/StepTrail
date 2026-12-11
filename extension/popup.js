@@ -122,3 +122,32 @@ $('pause').onclick = async () => {
   const { recording } = await chrome.storage.local.get('recording');
   await chrome.runtime.sendMessage({ type: 'pause', paused: !(recording && recording.paused) });
 };
+
+// 0.26: Guide Me for guides made on the website you're on.
+(async () => {
+  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+  const bare = (h) => String(h || '').toLowerCase().replace(/^www\./, '').replace(/:\d+$/, '');
+  const here = bare(WM.hostOf(tab && tab.url));
+  if (!here) return;
+  const mine = (await WM.getIndex()).filter((g) => bare(g.site) === here).slice(0, 5);
+  if (!mine.length) return;
+  $('gm-box').hidden = false;
+  for (const entry of mine) {
+    const b = Object.assign(document.createElement('button'), { className: 'secondary gm-item', textContent: '\u25B6 ' + entry.title });
+    b.onclick = async () => {
+      const g = await WM.getGuide(entry.id);
+      if (!g) return;
+      const origins = [...new Set(g.steps.map((st) => st.url && WM.sitePattern(st.url)).filter(Boolean))];
+      // Already allowed: start now. Otherwise the dashboard asks (a pop-up can
+      // close before the browser's question is answered).
+      if (origins.length && await chrome.permissions.contains({ origins })) {
+        const res = await chrome.runtime.sendMessage({ type: 'guide:start', guideId: g.id });
+        if (res && res.error) { showError(res.error); return; }
+      } else {
+        chrome.tabs.create({ url: chrome.runtime.getURL('editor.html') + '?guideme=' + encodeURIComponent(g.id) });
+      }
+      window.close();
+    };
+    $('gm-list').append(b);
+  }
+})();

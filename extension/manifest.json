@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "StepTrail",
-  "version": "0.25.0",
+  "version": "0.26.0",
   "description": "StepTrail: record clicks on any website and turn them into a step-by-step guide you can send as an HTML file or PDF.",
   "permissions": [
     "storage",

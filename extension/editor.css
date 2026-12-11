@@ -199,6 +199,8 @@ dialog label.cs-tile.on { border-color: var(--gold); opacity: 1; }
 .shot-drop-big { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
 .shot-drop-sub { font-size: 14px; color: #555; margin-bottom: 14px; }
 .add-end { list-style: none; text-align: center; margin: -4px 0 20px; }
+.gm-miss { display: flex; gap: 10px; align-items: flex-start; margin: 10px 0 0 42px; padding: 8px 10px; border-radius: 8px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 13.5px; line-height: 1.5; }
+.gm-miss span { flex: 1; }
 .tip-edit { display: flex; gap: 8px; align-items: flex-start; margin: 10px 0 0 42px; padding: 8px 10px; border-radius: 8px; background: #FFF8E1; border-left: 4px solid var(--gold); }
 .tip-edit.warn { background: #FDECEA; border-left-color: #B3261E; }
 .tip-edit select { font: inherit; font-size: 13px; padding: 5px 6px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }

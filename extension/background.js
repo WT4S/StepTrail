@@ -442,7 +442,7 @@ async function runStepData(run) {
   const s = g.steps[run.i];
   return {
     i: run.i, total: g.steps.length - first, n: run.i - first + 1, first, title: g.title,
-    step: { text: s.text, kind: s.kind, url: s.url, fp: s.fp, hl: s.hl, tip: s.tip, image: s.image },
+    step: { text: s.text, kind: s.kind, url: s.url, fp: s.fp, hl: s.hl, tip: s.tip, image: s.image, miss: !!s.gmMiss },
   };
 }
 // How many "Go to <site>" steps the guide starts with (never all of them).
@@ -546,6 +546,19 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
           chrome.tabs.sendMessage(run.tabId, { type: 'guide:refresh' }).catch(() => {});
         }
         return { stopped: true };
+      }
+      // 0.26: Guide Me couldn't find a step's button (or found it again). The
+      // editor shows a note on that step so the guide can be fixed. Saved
+      // directly so the guide's "Updated" date doesn't change.
+      case 'guide:miss': {
+        const run = await getRun();
+        if (!run || !sender.tab || (sender.tab.id !== run.tabId && sender.tab.id !== run.prevTabId)) return null;
+        const g = await WM.getGuide(run.guideId);
+        const st = g && g.steps[msg.from];
+        if (!st) return null;
+        if (msg.missed) st.gmMiss = Date.now(); else delete st.gmMiss;
+        await chrome.storage.local.set({ ['guide:' + g.id]: g });
+        return { ok: true };
       }
       case 'guide:stop': {
         // Close the card in any other tab of this run too.

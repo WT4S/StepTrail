@@ -126,6 +126,7 @@
         <button type="button" class="small" data-jump="help-rec">Recording</button>
         <button type="button" class="small" data-jump="help-edit">Editing</button>
         <button type="button" class="small" data-jump="help-share">Sharing and saving</button>
+        <button type="button" class="small" data-jump="help-gm">Guide Me</button>
         <button type="button" class="small" data-jump="help-org">Organizing</button>
         <button type="button" class="small" data-jump="help-upkeep">Keeping StepTrail running</button>
         <span class="spacer"></span>
@@ -145,7 +146,7 @@
       <h2 class="help-head fold-head" id="help-edit" data-fold="help-edit-body">Editing a guide</h2>
       <div class="help-grid" id="help-edit-body">
         <div class="help-item"><h3>Write the steps</h3><p>Click a step's text to reword it. Wrap words in <b>**double stars**</b> to make them bold. The box under the guide name holds an optional intro, like who it's for.</p></div>
-        <div class="help-item"><h3>Highlight</h3><p>Drag the box to move it, or a white square to resize it. Pick its color, thickness, shape and <b>Gray out background</b>; <b>Apply to all steps</b> copies the look. <b>Add highlight</b> / <b>Redraw highlight</b> draws a new one, and clicking the word <b>Highlight</b> folds the controls away.</p></div>
+        <div class="help-item"><h3>Highlight</h3><p>Drag the box to move it, or a white square to resize it. Pick its color, thickness, shape, the click marker (<b>Dot + box</b>, <b>Dot only</b> or <b>Box only</b>; the gold dot shows the step number) and <b>Gray out background</b>; <b>Apply to all steps</b> copies the look. <b>Add highlight</b> / <b>Redraw highlight</b> draws a new one, and clicking the word <b>Highlight</b> folds the controls away.</p></div>
         <div class="help-item"><h3>Blur private info</h3><p>Click <b>Blur area</b> and drag over anything private. <b>More ▾ &gt; Undo blur</b> removes the last one. Blurs become permanent when you export.</p></div>
         <div class="help-item"><h3>Zoom in</h3><p><b>Zoom in</b> crops the picture around the highlight so it's readable on a phone (the dashed green box shows the crop). <b>Zoom in on every step</b> does them all.</p></div>
         <div class="help-item"><h3>Tips and notes</h3><p><b>Add tip</b> puts a yellow tip or red "watch out" box on a step. <b>More ▾ &gt; Add note below</b> adds a text-only step.</p></div>
@@ -157,12 +158,23 @@
 
       <h2 class="help-head fold-head" id="help-share" data-fold="help-share-body">Sharing and saving</h2>
       <div class="help-grid" id="help-share-body">
-        <div class="help-item"><h3>Download HTML</h3><p>One file with every step and screenshot. Attach it to an email; it opens in any browser and loads nothing from the internet.</p></div>
+        <div class="help-item"><h3>Download HTML</h3><p>One file with every step and screenshot. Attach it to an email; it opens in any browser and loads nothing from the internet. It reads like a web page: a step list on the left that follows along, your name and the date at the top, sections for each website that fold away, and screenshots that open full screen when clicked (arrow keys move between steps).</p></div>
+        <div class="help-item"><h3>Your name on guides</h3><p>Set it once in <b>Privacy &gt; Your settings</b>. New guides show it at the top with a round badge of your initials; leave it empty to show no name.</p></div>
         <div class="help-item"><h3>Save as PDF</h3><p>Opens the guide in a new tab with the print window. Choose <b>Save as PDF</b>, then share it from Google Drive or OneDrive as a link.</p></div>
-        <div class="help-item"><h3>Private info check</h3><p>Before every download or PDF, StepTrail asks whether you checked the screenshots for names, ID numbers and other private info. <b>Go back and check</b> cancels.</p></div>
+        <div class="help-item"><h3>Private info check</h3><p>Before every download or PDF, StepTrail asks whether you checked the screenshots for names, ID numbers and other private info. <b>Go back and check</b> cancels. For HTML files it also has the <b>Include Guide Me</b> box (see Guide Me).</p></div>
         <div class="help-item"><h3>Back up all</h3><p>Saves every guide as a PDF in Downloads/StepTrail, in a folder for each trail, plus a restore file in the Backups folder. Run it again any time; it replaces the old copies.</p></div>
         <div class="help-item"><h3>Restore or hand over</h3><p><b>Load guides</b> brings guides back from the restore file on any computer. It also opens an exported HTML guide that includes Guide Me, so you can press <b>Guide Me</b> on it. <b>Save editable copy</b> (in the editor) makes a file of one guide for a teammate to load and edit.</p></div>
         <div class="help-item"><h3>Delete a guide</h3><p><b>Delete</b> in the editor or the guides table removes a guide and its screenshots from this browser. The Privacy tab can also delete guides automatically after you export them.</p></div>
+      </div>
+
+      <h2 class="help-head fold-head" id="help-gm" data-fold="help-gm-body">Guide Me</h2>
+      <div class="help-grid" id="help-gm-body">
+        <div class="help-item"><h3>Start Guide Me</h3><p>Press <b>Guide Me</b> on a guide (Guides tab or the editor bar), or click the StepTrail icon on a site you have guides for and pick one under <b>Guide Me on this site</b>. The website opens in a new tab. The first time for each site, your browser asks to let StepTrail show its steps there.</p></div>
+        <div class="help-item"><h3>Follow the gold ring</h3><p>A gold ring circles the button for each step, with a card saying which step you're on. Click the ringed button and it moves on, even when a new page or tab opens. For boxes and dropdowns, fill them in and press <b>Next</b>. The last step says <b>Finish</b>.</p></div>
+        <div class="help-item"><h3>Buttons on the card</h3><p><b>Back</b> and <b>Skip</b>/<b>Next</b> move between steps (or Alt+Left / Alt+Right). The <b>&times;</b> stops Guide Me. The guide's "Go to the website" step is skipped, since Guide Me opens the site for you.</p></div>
+        <div class="help-item"><h3>When a button can't be found</h3><p>The card shows that step's screenshot instead: do it yourself and press <b>Next</b>. The step then gets a red note in the editor so you can record it again or reword it. Guides recorded before v0.22 rely on the button name in "quotes".</p></div>
+        <div class="help-item"><h3>Guides people send you</h3><p>An exported HTML guide has its own <b>Guide Me</b> button. With <b>Allow access to file URLs</b> turned on (see Keeping StepTrail running) it starts straight away. Otherwise click <b>Load guides</b>, choose the HTML file, and press <b>Guide Me</b> on it.</p></div>
+        <div class="help-item"><h3>Leave it out of a file</h3><p>The private info check before <b>Download HTML</b> has an <b>Include Guide Me</b> box. Untick it for sensitive guides: Guide Me adds the clicked buttons' labels and the web addresses to the file, and blurs don't cover those.</p></div>
       </div>
 
       <h2 class="help-head fold-head" id="help-org" data-fold="help-org-body">Organizing</h2>
@@ -226,7 +238,7 @@
         <div class="help-item"><h3>Share with specific people</h3><p>In Google Drive or OneDrive, share sensitive guides with named people rather than "anyone with the link".</p></div>
         <div class="help-item"><h3>Where guides are stored</h3><p>Only in this browser on this computer. Deleting a guide here removes it and its screenshots from the browser.</p></div>
         <div class="help-item"><h3>Keep backups private</h3><p><b>Back up all</b> saves PDFs and a restore file to your Downloads folder. They hold every screenshot, so store them somewhere only you or your team can open.</p></div>
-        <div class="help-item"><h3>What the file contains</h3><p>The exported HTML or PDF holds only the steps and screenshots. No tracking, and it loads nothing from the internet when opened.</p></div>
+        <div class="help-item"><h3>What the file contains</h3><p>The exported HTML or PDF holds the steps and screenshots. An HTML file with <b>Include Guide Me</b> ticked also holds the clicked buttons' labels and the web addresses (without anything after a ?), so StepTrail can find the buttons again. No tracking, and it loads nothing from the internet when opened.</p></div>
       </div>
     </section>
   </main>

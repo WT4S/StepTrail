@@ -226,10 +226,11 @@
         target = el;
         el.scrollIntoView({ block: 'center', behavior: 'smooth' });
         render(isField(el) ? 'field' : 'found');
+        if (step.miss) send({ type: 'guide:miss', from: d.i, missed: false }); // found now: clear the old mark
         startFollow();
         return true;
       }
-      if (Date.now() - started > 4000) { clearInterval(searchTimer); render('missing'); }
+      if (Date.now() - started > 4000) { clearInterval(searchTimer); render('missing'); send({ type: 'guide:miss', from: d.i, missed: true }); }
       return false;
     };
     render('info');

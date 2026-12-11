@@ -939,6 +939,13 @@ function stepCard(step, i) {
     button('↓', () => move(i, 1), 'small'),
     moreMenu(menuItems));
   li.append(tools);
+  // 0.26: Guide Me couldn't find this step's button the last time it ran.
+  if (step.gmMiss) {
+    const when = new Date(step.gmMiss).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+    li.append(el('div', { className: 'gm-miss' },
+      el('span', { textContent: `Guide Me couldn't find this button on ${when}, so it showed the screenshot instead. The page may have changed: record this step again (Record more steps), or reword it so the button's name is in "quotes".` }),
+      button('Dismiss', () => { delete step.gmMiss; scheduleSave(); renderSteps(); }, 'small')));
+  }
 
   // Highlight look: color, thickness, shape. Drag the box itself to move it,
   // or its corner and side squares to resize it.
