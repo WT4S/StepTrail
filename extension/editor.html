@@ -159,6 +159,7 @@
       <h2 class="help-head fold-head" id="help-share" data-fold="help-share-body">Sharing and saving</h2>
       <div class="help-grid" id="help-share-body">
         <div class="help-item"><h3>Download HTML</h3><p>One file with every step and screenshot. Attach it to an email; it opens in any browser and loads nothing from the internet. It reads like a web page: a step list on the left that follows along, your name and the date at the top, sections for each website that fold away, and screenshots that open full screen when clicked (arrow keys move between steps).</p></div>
+        <div class="help-item"><h3>Message to send</h3><p>After <b>Download HTML</b> or <b>Save as PDF</b>, a box offers a short note telling the person what the guide is and how to open it, as an email or a text message. Edit it, then <b>Copy</b> it or click <b>Open in email</b> (you still attach the file yourself). Nothing is sent for you. Turn it off in Your settings.</p></div>
         <div class="help-item"><h3>Your name on guides</h3><p>Set it once in <b>Privacy &gt; Your settings</b>. New guides show it at the top with a round badge of your initials; leave it empty to show no name.</p></div>
         <div class="help-item"><h3>Save as PDF</h3><p>Opens the guide in a new tab with the print window. Choose <b>Save as PDF</b>, then share it from Google Drive or OneDrive as a link.</p></div>
         <div class="help-item"><h3>Private info check</h3><p>Before every download or PDF, StepTrail asks whether you checked the screenshots for names, ID numbers and other private info. <b>Go back and check</b> cancels. For HTML files it also has the <b>Include Guide Me</b> box (see Guide Me).</p></div>
@@ -229,6 +230,7 @@
         <label class="help-item toggle-row"><input type="checkbox" id="set-auto-tabs"> <span><strong class="set-title">Record new tabs automatically <span class="opt-tag">Optional</span></strong><span class="set-desc">New tabs opened during a recording join it with no extra click.</span><span class="set-desc set-warn">Your browser shows a "read and change all your data" warning, since this needs all websites. StepTrail still only looks while recording and sends nothing. Turn it off to take the access back.</span></span></label>
         <label class="help-item toggle-row"><input type="checkbox" id="set-sort-downloads"> <span><strong class="set-title">Save downloaded guides into folders</strong><span class="set-desc">HTML files and backups go to <b>Downloads/StepTrail/</b>, in a folder named after each guide's trail. Your browser asks once to let StepTrail manage downloads. (PDFs save where you pick in the print window.)</span></span></label>
         <label class="help-item toggle-row name-row"><span><strong class="set-title">Your name on guides</strong><span class="set-desc">Shown at the top of guides you make, with a round badge of your initials. Leave it empty to show no name.</span><input type="text" id="set-author" placeholder="Your name" maxlength="60"></span></label>
+        <label class="help-item toggle-row"><input type="checkbox" id="set-send-draft"> <span><strong class="set-title">Offer a message to send after exporting</strong><span class="set-desc">After Download HTML or Save as PDF, shows a ready-made email and text message telling the person what the guide is. You copy it or open it in your email app; nothing is sent for you.</span></span></label>
         <label class="help-item toggle-row"><input type="checkbox" id="set-delete-after"> <span><strong class="set-title">Delete a guide here after I export it</strong><span class="set-desc">Good for guides with sensitive pages. The exported file becomes the only copy.</span></span></label>
       </div>
 
@@ -287,6 +289,33 @@
       <div class="dialog-actions">
         <button value="cancel">Go back and check</button>
         <button value="ok" class="primary">Yes, I checked</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="send-dialog">
+    <form method="dialog">
+      <h3>Message to send</h3>
+      <p class="sub" id="send-sub">A ready-made note to go with the guide. Change anything you like. Nothing is sent until you send it yourself.</p>
+      <div class="send-tabs" role="tablist">
+        <button type="button" id="send-tab-email" class="on">Email</button>
+        <button type="button" id="send-tab-text">Text message</button>
+      </div>
+      <div id="send-email-box">
+        <label for="send-subject">Subject</label>
+        <input type="text" id="send-subject">
+        <label for="send-body">Message</label>
+        <textarea id="send-body" rows="10"></textarea>
+      </div>
+      <div id="send-text-box" hidden>
+        <label for="send-sms">Text</label>
+        <textarea id="send-sms" rows="5"></textarea>
+      </div>
+      <label class="check-gm"><input type="checkbox" id="send-show"> <span>Show this after every export</span></label>
+      <div class="dialog-actions">
+        <button value="cancel">Close</button>
+        <button type="button" id="send-mail">Open in email</button>
+        <button type="button" id="send-copy" class="primary">Copy</button>
       </div>
     </form>
   </dialog>

@@ -69,6 +69,14 @@ $('set-delete-after').onchange = async (e) => {
 };
 getSettings().then((s) => { $('set-delete-after').checked = !!s.deleteAfterExport; });
 
+// 0.27: turns the "Message to send" box after exports on or off.
+getSettings().then((s) => { $('set-send-draft').checked = !s.sendDraftOff; });
+$('set-send-draft').onchange = async (e) => {
+  const settings = await getSettings();
+  settings.sendDraftOff = !e.target.checked;
+  await chrome.storage.local.set({ settings });
+};
+
 // 0.20: the name shown on guides you make. Saved as you type; an empty box
 // means no name on new guides. Guides keep the name they were made with.
 WM.authorName().then((n) => { $('set-author').value = n; });
@@ -260,6 +268,7 @@ async function exportHtml(g, btn) {
     } else {
       showMsg(`Saved "${g.title}" to ${where}. Attach the file to an email, or use Save as PDF to share it as a link.`);
     }
+    showSendDraft(g, { kind: 'html', guideMe });
   } catch (err) {
     showMsg('Could not export: ' + err.message, 'err');
   } finally {
@@ -275,7 +284,92 @@ async function exportPdf(g) {
     showMsg(`"${g.title}" opened for saving as PDF and was deleted from this browser. Save the PDF before closing that tab.`, 'info');
     if (guide && guide.id === g.id) location.hash = '';
   }
+  showSendDraft(g, { kind: 'pdf' });
 }
+
+// ---------- Message to send (0.27) ----------
+// After an export, offers a short note (email and text versions) that tells the
+// person receiving the guide what it is and how to open it. Nothing is sent:
+// the user copies it or opens it in their own email app.
+
+// Builds the email subject, email body and text message for a guide.
+// opts.kind is 'html' or 'pdf'; opts.guideMe says if Guide Me data was included.
+function sendDraftText(g, author, opts) {
+  const n = g.steps.length;
+  const steps = `${n} step${n === 1 ? '' : 's'}`;
+  const file = opts.kind === 'pdf' ? 'PDF' : 'file';
+  // How to open it differs for a web page file and a PDF.
+  const open = opts.kind === 'pdf'
+    ? 'Open the attached PDF. Each step has a screenshot showing where to click.'
+    : 'Open the attached file in Chrome, Edge or any web browser. Each step has a screenshot showing where to click, and you can click a screenshot to see it bigger.';
+  const lines = [
+    'Hi,',
+    '',
+    `Here is a step-by-step guide for "${g.title}". It walks you through it in ${steps}, with screenshots.`,
+    '',
+    open
+  ];
+  // Only an HTML file can carry Guide Me.
+  if (opts.kind === 'html' && opts.guideMe) {
+    lines.push('', 'If you have StepTrail, click Guide Me at the top of the guide and it will show you each step on the real website.');
+  }
+  lines.push('', 'Let me know if you get stuck.', '', 'Thanks,', author || '');
+  const sms = `Hi! I'm sending you a step-by-step guide for "${g.title}" (${steps} with screenshots). `
+    + `Open the ${file} I sent and follow along. Let me know if you get stuck.`
+    + (author ? ` - ${author}` : '');
+  return { subject: `How to: ${g.title}`, body: lines.join('\n').trim(), sms };
+}
+
+// Shows the Message to send box, unless the user turned it off in it.
+async function showSendDraft(g, opts) {
+  const st = await getSettings();
+  if (st.sendDraftOff) return;
+  const t = sendDraftText(g, await guideAuthor(g), opts);
+  $('send-subject').value = t.subject;
+  $('send-body').value = t.body;
+  $('send-sms').value = t.sms;
+  $('send-show').checked = true;
+  sendTab('email');
+  $('send-dialog').showModal();
+}
+
+// Switches the box between the email and the text message version.
+function sendTab(which) {
+  $('send-email-box').hidden = which !== 'email';
+  $('send-text-box').hidden = which !== 'text';
+  $('send-tab-email').classList.toggle('on', which === 'email');
+  $('send-tab-text').classList.toggle('on', which === 'text');
+  $('send-mail').hidden = which !== 'email';
+}
+$('send-tab-email').onclick = () => sendTab('email');
+$('send-tab-text').onclick = () => sendTab('text');
+
+// Copies whichever version is showing (for email, just the message; the subject has its own box).
+$('send-copy').onclick = async () => {
+  const text = $('send-text-box').hidden ? $('send-body').value : $('send-sms').value;
+  try { await navigator.clipboard.writeText(text); } catch { (($('send-text-box').hidden) ? $('send-body') : $('send-sms')).select(); document.execCommand('copy'); }
+  const b = $('send-copy');
+  b.textContent = 'Copied';
+  setTimeout(() => { b.textContent = 'Copy'; }, 1500);
+};
+
+// Opens a new email in the user's email app with the subject and message filled in.
+// The file still has to be attached by hand: a link like this can't attach files.
+$('send-mail').onclick = () => {
+  const url = 'mailto:?subject=' + encodeURIComponent($('send-subject').value) + '&body=' + encodeURIComponent($('send-body').value);
+  // A plain link click hands mailto to the email app without leaving a blank tab.
+  const link = document.createElement('a');
+  link.href = url;
+  link.click();
+};
+
+// Remembers "Show this after every export" when the box closes.
+$('send-dialog').addEventListener('close', async () => {
+  const st = await getSettings();
+  st.sendDraftOff = !$('send-show').checked;
+  await chrome.storage.local.set({ settings: st });
+  $('set-send-draft').checked = !st.sendDraftOff;
+});
 // ---------- Guide Me (0.23) ----------
 // The browser only lets StepTrail onto a website you allow, and only asks while
 // you are clicking. So this must run straight from the click, before any wait.

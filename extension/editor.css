@@ -338,3 +338,9 @@ body.nav-collapsed .nav-toggle { transform: rotate(180deg); }
 .old-files[hidden] { display: none; }
 /* Logo in the dashboard header (0.19) */
 .brand-mark { width: 34px; height: 34px; border-radius: 8px; margin-right: -12px; box-shadow: 0 0 0 1px #333; }
+
+/* Message to send dialog (0.27): Email / Text message switch. */
+.send-tabs { display: flex; gap: 6px; margin: 4px 0 2px; }
+.send-tabs button { flex: 1; }
+.send-tabs button.on { background: var(--gold); border-color: var(--gold); color: var(--dark); font-weight: 600; }
+#send-dialog { width: 540px; }
