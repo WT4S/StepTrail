@@ -1,0 +1,56 @@
+{
+  "manifest_version": 3,
+  "name": "StepTrail",
+  "version": "0.25.0",
+  "description": "StepTrail: record clicks on any website and turn them into a step-by-step guide you can send as an HTML file or PDF.",
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "activeTab",
+    "scripting"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "StepTrail",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAosNdhjiffuX/V9MOaRSVWja47nE3BgmiS581wFLRu7HNMzQZz3XyU0HRTOiZOCje/8OLrriX6l2h1AT6EY8E4MoUIzBZOKwUQ00cnTYwwtSSh6zXc8bBlHTiPJoCoHpeGP05tk4XF5qxI9RMEcAKytwNGiH5VM7LwzC2mQwi1hceiRaSyraHVqvDkChOB83OSd/qb+ojutjX0xZNFiEeA98KzTV+gvUyLVmd3BamgefMTpEqzOW2WVDg4WeMZs5cs8zmIB1pj824n5OOcmukNLBuelJhOoeUqjEIDg+O7uGd7hf+nyqfNrCDcVN0Y2qjsPO0Dm8vmhe0bXLIeNPUzwIDAQAB",
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+K",
+        "mac": "Alt+Shift+K"
+      },
+      "description": "Open StepTrail (start or stop recording)"
+    }
+  },
+  "optional_host_permissions": [
+    "<all_urls>"
+  ],
+  "optional_permissions": [
+    "downloads"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "file:///*"
+      ],
+      "js": [
+        "bridge.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

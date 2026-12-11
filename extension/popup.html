@@ -1,0 +1,50 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>Step<span class="logo">Trail</span></header>
+
+  <p id="error" class="error" hidden></p>
+  <section id="idle">
+    <label for="title">Guide name</label>
+    <input id="title" placeholder="e.g. How to submit a leave request">
+    <label for="target">Save the steps to</label>
+    <select id="target"><option value="">A new guide</option></select>
+    <div id="trail-row">
+      <label for="trail">Trail (folder)</label>
+      <select id="trail"><option value="auto">Automatic (by website)</option><option value="">Unfiled</option></select>
+    </div>
+    <button id="start" class="primary">● Start recording</button>
+    <p class="hint">Go to the page you want to start on first. StepTrail can only see this tab, and only after you click Start. Every click becomes a step. Typed text is never recorded.</p>
+  </section>
+
+  <section id="ask" hidden>
+    <h2 class="ask-title">Keep recording on this tab?</h2>
+    <p class="hint">You're recording <b id="ask-guide"></b>. This tab isn't part of it yet, so nothing here is being captured.</p>
+    <ol class="ask-steps">
+      <li>Choose <b>Yes</b> below.</li>
+      <li>Then <b>click the StepTrail icon</b> on your toolbar (it flashes a green <b>+</b>), or press <b>Option+Shift+K</b>. Recording starts here with that click.</li>
+    </ol>
+    <p id="ask-pin" class="notice" hidden>StepTrail isn't pinned, so you won't see the <b>+</b>. Click the puzzle-piece icon on the toolbar and pin StepTrail, or just press Option+Shift+K.</p>
+    <button id="ask-yes" class="primary">Yes, then I'll click the icon</button>
+    <button id="ask-no" class="secondary">No, leave this tab out</button>
+    <p class="hint">Your browser only lets StepTrail see a new tab after you click its icon there. That's what keeps it from needing access to all your websites. To skip this step, turn on <b>Record new tabs automatically</b> in the dashboard's Privacy tab.</p>
+  </section>
+
+  <section id="active" hidden>
+    <p class="rec"><span class="dot" id="rec-dot"></span> <span id="rec-label">Recording…</span> <b id="count">0</b> steps</p>
+    <p id="site-note" class="notice" hidden></p>
+    <button id="add-tab" class="secondary" hidden>Record this tab too</button>
+    <button id="pause" class="secondary">❚❚ Pause</button>
+    <button id="stop" class="danger">■ Stop and edit</button>
+    <p class="hint">Only the recorded tab shows <b>REC</b>; other tabs are paused. Moved to another website and the icon shows <b>!</b>? Clicking the icon picks the new site up.</p>
+  </section>
+
+  <button id="library" class="link">Open dashboard</button>
+  <script src="storage.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
